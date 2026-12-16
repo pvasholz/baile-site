@@ -121,6 +121,31 @@ figcaption{font-size:18px;line-height:1.4}
 .next{display:flex;flex-direction:column;border-top:1px solid var(--faint)}
 .next div{font-size:22px;line-height:1.4;padding:18px 0;border-bottom:1px solid var(--faint)}
 footer{padding:48px 0 88px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;border-top:1px solid var(--line)}
+.guide{display:flex;flex-direction:column;gap:14px;padding:24px 26px;background:var(--paper2);border:1px solid var(--line);border-radius:6px;max-width:720px}
+.guide p{margin:0;font-size:17px;line-height:1.55;color:var(--muted)}
+.guide ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:g}
+.guide li{counter-increment:g;display:flex;gap:14px;font-size:17px;line-height:1.5}
+.guide li::before{content:counter(g);font-family:var(--mono);font-size:15px;line-height:1.7;color:var(--brass-d);min-width:1em}
+.fb{display:flex;flex-direction:column;gap:36px;max-width:760px}
+.fb fieldset{border:0;margin:0;padding:0;min-width:0}
+.fb legend{padding:0;margin:0 0 14px;font-size:18px;font-weight:500;line-height:1.4}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{position:relative;cursor:pointer}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.opt>span{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;font-size:15px;font-weight:500;line-height:1.3;border:1px solid #b8b2a0;border-radius:4px;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.opt:hover>span{background:var(--paper2);border-color:var(--ink)}
+.opt input:checked+span{background:var(--ink);color:var(--mist);border-color:var(--ink)}
+.opt input:focus-visible+span{outline:2px solid var(--brass-d);outline-offset:3px}
+.scale .opt>span{min-width:52px;font-family:var(--mono);font-size:16px}
+.fb .hint{margin-top:10px}
+.q{display:flex;flex-direction:column;gap:12px;font-size:18px;font-weight:500;line-height:1.4}
+.fb textarea{font:inherit;font-size:16px;font-weight:400;line-height:1.5;color:var(--ink);background:#fffdf7;border:1px solid #b8b2a0;border-radius:4px;padding:12px 14px;resize:vertical;min-height:100px}
+.fb textarea:focus-visible{outline:2px solid var(--brass-d);outline-offset:2px;border-color:var(--ink)}
+.fb-send{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.fb-send .body{margin:0}
+.btn:disabled{opacity:.6;cursor:default}
+.fb-thanks{padding:28px;background:var(--ink);color:var(--mist);border-radius:6px;font-size:20px;line-height:1.45;max-width:760px}
+.fb-thanks:focus{outline:none}
 [hidden]{display:none!important}
 @media (max-width:600px){section{padding:56px 0;gap:24px}header.hero{padding:48px 0 64px}.stat{padding:24px 22px}.stat .n{font-size:52px}}
 </style>
@@ -134,9 +159,20 @@ footer{padding:48px 0 88px;display:flex;flex-wrap:wrap;align-items:center;justif
 <div class="eyebrow"><span class="en">2026 in review · Paul Vasholz</span><span class="zh">2026 年度回顾 · Paul Vasholz</span></div>
 <h1><span class="en">A year of finding out which rules stick.</span><span class="zh">这一年，我想弄清楚：哪些规则真正留得住？</span></h1>
 <p class="lede"><span class="en">I’m an independent AI researcher in Milwaukee. This year I finished a master’s degree, founded a small research institute, and ran experiments on a question that sounds simple: when you give an AI model a rule, when does it actually keep it?</span><span class="zh">我是密尔沃基的一名独立 AI 研究者。今年我完成了硕士学位，创办了一个小型研究所，并做了一系列实验，围绕一个听起来很简单的问题：给 AI 模型一条规则，它什么时候真的会遵守？</span></p>
+<div class="guide">
+<div class="eyebrow"><span class="en">What this page is</span><span class="zh">这个页面是什么</span></div>
+<p><span class="en">My entry in Handshake’s 2026 year-in-review challenge: a one-page look back at my year, built with AI. It takes about five minutes.</span><span class="zh">这是我参加 Handshake 2026 年度回顾挑战的作品：用一个网页回顾我的这一年，借助 AI 制作完成。看完大约需要五分钟。</span></p>
+<ol>
+<li><span><span class="en"><a href="#year">Skim the year</a>: numbers, research, and life off the clock.</span><span class="zh"><a href="#year">浏览这一年</a>：数字、研究，以及工作之外的生活。</span></span></li>
+<li><span><span class="en"><a href="#try-it">Play a short game</a>: guess which AI answer kept the rule.</span><span class="zh"><a href="#try-it">玩一个小游戏</a>：猜猜哪个 AI 回答遵守了规则。</span></span></li>
+<li><span><span class="en"><a href="#draw">Draw a tarot card or cast the I Ching</a> for 2027.</span><span class="zh">为 2027 年<a href="#draw">抽一张塔罗牌，或起一卦《易经》</a>。</span></span></li>
+<li><span><span class="en"><a href="#feedback">Tell me what you think</a> in a five-question form at the end.</span><span class="zh">在页面最后<a href="#feedback">告诉我你的感受</a>，只有五个问题。</span></span></li>
+</ol>
+<p><span class="en">What I’m hoping for: honest reactions, especially on whether the page makes sense if you don’t know me or my research.</span><span class="zh">我最希望得到的是真实的感受，尤其是：如果你不认识我，也不了解我的研究，能不能看懂这个页面。</span></p>
+</div>
 </header>
 
-<section>
+<section id="year">
 <div class="eyebrow"><span class="en">The year in numbers</span><span class="zh">数字里的一年</span></div>
 <div class="stats">
 <div class="stat"><div class="n">1</div><div class="l"><span class="en">master’s degree</span><span class="zh">个硕士学位</span></div><div class="d"><span class="en">MS in human–computer interaction, DePaul University, June</span><span class="zh">德保罗大学人机交互硕士，6 月</span></div></div>
@@ -242,7 +278,7 @@ footer{padding:48px 0 88px;display:flex;flex-wrap:wrap;align-items:center;justif
 <figure><div class="ph"><img src="photos/hamilton-leithauser-rostam.jpg" alt="Hamilton Leithauser + Rostam in concert" data-fallback><span hidden><span class="en">Photo coming soon</span><span class="zh">照片即将上传</span></span></div><figcaption><a href="https://hamiltonleithauser.bandcamp.com/">Hamilton Leithauser</a> + <a href="https://matsor.bandcamp.com/">Rostam</a></figcaption></figure>
 <figure><div class="ph"><img src="photos/kishi-bashi.jpg" alt="Kishi Bashi in concert" data-fallback><span hidden><span class="en">Photo coming soon</span><span class="zh">照片即将上传</span></span></div><figcaption><a href="https://kishibashi.bandcamp.com/">Kishi Bashi</a></figcaption></figure>
 </div>
-<p class="body"><span class="en">Also this year: Voxtrot and Coma Cinema.</span><span class="zh">今年还看了：Voxtrot 和 Coma Cinema。</span></p>
+<p class="body"><span class="en">Also this year: 23+ other shows</span><span class="zh">今年还看了：其他 23 档以上节目。</span></p>
 </div>
 <div class="facts">
 <div class="fact"><div class="k"><span class="en">On the radio</span><span class="zh">电台</span></div><div class="v"><span class="en">Time Crisis, allegedly every other week. Twenty-one episodes this year, their best run in a while.</span><span class="zh">Time Crisis，号称两周一期。今年出了 21 期，是近几年最好的成绩。</span></div></div>
@@ -299,7 +335,7 @@ footer{padding:48px 0 88px;display:flex;flex-wrap:wrap;align-items:center;justif
 </div>
 </section>
 
-<section style="padding-bottom:72px;border-bottom:0">
+<section>
 <div class="eyebrow"><span class="en">Up next, 2027</span><span class="zh">2027 年计划</span></div>
 <div class="next">
 <div><span class="en">A paper on rules in the weights</span><span class="zh">一篇关于“写进权重的规则”的论文</span></div>
@@ -307,6 +343,61 @@ footer{padding:48px 0 88px;display:flex;flex-wrap:wrap;align-items:center;justif
 <div><span class="en"><i>Contra Magnifica Humanitas</i>, an essay on AI and the Catholic tradition</span><span class="zh">《Contra Magnifica Humanitas》，一篇关于 AI 与天主教思想传统的论文</span></div>
 <div><span class="en">Research fellowship applications in January</span><span class="zh">1 月申请研究奖学金</span></div>
 </div>
+</section>
+
+<section id="feedback" style="padding-bottom:72px;border-bottom:0">
+<div class="stack">
+<div class="eyebrow"><span class="en">Your turn</span><span class="zh">轮到你了</span></div>
+<h2><span class="en">How did this page land?</span><span class="zh">这个页面给你什么感觉？</span></h2>
+<p class="body"><span class="en">Five quick questions. Every one is optional, and nothing identifies you. Short answers are fine, in English or Chinese.</span><span class="zh">五个小问题，都可以跳过，也不会记录你是谁。简短回答就好，中英文都可以。</span></p>
+</div>
+<form name="feedback" id="fb-form" class="fb" method="POST" action="/2026/" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="feedback">
+<input type="hidden" name="lang" id="fb-lang" value="">
+<p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<fieldset>
+<legend><span class="en">1. Which section was most interesting?</span><span class="zh">1. 哪个部分最有意思？</span></legend>
+<div class="opts">
+<label class="opt"><input type="radio" name="most_interesting" value="The year in numbers"><span><span class="en">The year in numbers</span><span class="zh">数字里的一年</span></span></label>
+<label class="opt"><input type="radio" name="most_interesting" value="The research, month by month"><span><span class="en">The research, month by month</span><span class="zh">逐月回顾研究</span></span></label>
+<label class="opt"><input type="radio" name="most_interesting" value="The game: which answer kept the rule?"><span><span class="en">The game: which answer kept the rule?</span><span class="zh">小游戏：哪个回答遵守了规则？</span></span></label>
+<label class="opt"><input type="radio" name="most_interesting" value="Baile Research Institute"><span><span class="en">Baile Research Institute</span><span class="zh">Baile 研究所</span></span></label>
+<label class="opt"><input type="radio" name="most_interesting" value="Off the clock"><span><span class="en">Off the clock</span><span class="zh">工作之外</span></span></label>
+<label class="opt"><input type="radio" name="most_interesting" value="Tarot and I Ching for 2027"><span><span class="en">Tarot and I Ching for 2027</span><span class="zh">2027 年的塔罗与易经</span></span></label>
+<label class="opt"><input type="radio" name="most_interesting" value="Up next, 2027"><span><span class="en">Up next, 2027</span><span class="zh">2027 年计划</span></span></label>
+</div>
+</fieldset>
+<fieldset>
+<legend><span class="en">2. Which section was least interesting?</span><span class="zh">2. 哪个部分最没意思？</span></legend>
+<div class="opts">
+<label class="opt"><input type="radio" name="least_interesting" value="The year in numbers"><span><span class="en">The year in numbers</span><span class="zh">数字里的一年</span></span></label>
+<label class="opt"><input type="radio" name="least_interesting" value="The research, month by month"><span><span class="en">The research, month by month</span><span class="zh">逐月回顾研究</span></span></label>
+<label class="opt"><input type="radio" name="least_interesting" value="The game: which answer kept the rule?"><span><span class="en">The game: which answer kept the rule?</span><span class="zh">小游戏：哪个回答遵守了规则？</span></span></label>
+<label class="opt"><input type="radio" name="least_interesting" value="Baile Research Institute"><span><span class="en">Baile Research Institute</span><span class="zh">Baile 研究所</span></span></label>
+<label class="opt"><input type="radio" name="least_interesting" value="Off the clock"><span><span class="en">Off the clock</span><span class="zh">工作之外</span></span></label>
+<label class="opt"><input type="radio" name="least_interesting" value="Tarot and I Ching for 2027"><span><span class="en">Tarot and I Ching for 2027</span><span class="zh">2027 年的塔罗与易经</span></span></label>
+<label class="opt"><input type="radio" name="least_interesting" value="Up next, 2027"><span><span class="en">Up next, 2027</span><span class="zh">2027 年计划</span></span></label>
+</div>
+</fieldset>
+<fieldset>
+<legend><span class="en">3. Overall, how was the experience?</span><span class="zh">3. 总体来说，体验怎么样？</span></legend>
+<div class="opts scale">
+<label class="opt"><input type="radio" name="overall" value="1"><span>1</span></label>
+<label class="opt"><input type="radio" name="overall" value="2"><span>2</span></label>
+<label class="opt"><input type="radio" name="overall" value="3"><span>3</span></label>
+<label class="opt"><input type="radio" name="overall" value="4"><span>4</span></label>
+<label class="opt"><input type="radio" name="overall" value="5"><span>5</span></label>
+</div>
+<div class="small hint"><span class="en">1 = not for me · 5 = loved it</span><span class="zh">1 = 不太喜欢 · 5 = 非常喜欢</span></div>
+</fieldset>
+<label class="q"><span><span class="en">4. What did you like?</span><span class="zh">4. 你喜欢什么？</span></span><textarea name="liked" rows="3" maxlength="2000"></textarea></label>
+<label class="q"><span><span class="en">5. What didn’t work, or what was confusing?</span><span class="zh">5. 有什么地方不好，或者让你看不懂？</span></span><textarea name="disliked" rows="3" maxlength="2000"></textarea></label>
+<div class="fb-send">
+<button type="submit" class="btn dark" id="fb-btn"><span class="en">Send</span><span class="zh">提交</span></button>
+<p class="body" id="fb-status" role="status" aria-live="polite"></p>
+</div>
+</form>
+<div class="fb-thanks" id="fb-thanks" tabindex="-1" hidden><span class="en">Thank you. Your answers came through.</span><span class="zh">谢谢！你的回答已经收到了。</span></div>
 </section>
 
 <footer>
@@ -614,6 +705,33 @@ const HEX = [
     if (lines.length === 6) lines = [];
     var s = 0; for (var j = 0; j < 3; j++) s += Math.random() < 0.5 ? 3 : 2;
     lines.push(s); renderIching();
+  });
+
+  // Feedback form (Netlify Forms; posts to this same site)
+  var fb = document.getElementById('fb-form');
+  var fbBtn = document.getElementById('fb-btn');
+  var fbStatus = document.getElementById('fb-status');
+  function bi(en, zh) { return '<span class="en">' + en + '</span><span class="zh">' + zh + '</span>'; }
+  fb.addEventListener('change', function () { if (!fbBtn.disabled) fbStatus.innerHTML = ''; });
+  fb.addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('fb-lang').value = lang;
+    var fd = new FormData(fb);
+    var answered = ['most_interesting', 'least_interesting', 'overall'].some(function (k) { return fd.get(k); }) ||
+      ['liked', 'disliked'].some(function (k) { return (fd.get(k) || '').trim(); });
+    if (!answered) { fbStatus.innerHTML = bi('Answer at least one question first.', '请至少回答一个问题。'); return; }
+    fbBtn.disabled = true;
+    fbStatus.innerHTML = bi('Sending…', '正在提交…');
+    fetch('/2026/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(fd).toString() })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        fb.hidden = true;
+        var t = document.getElementById('fb-thanks'); t.hidden = false; t.focus();
+      })
+      .catch(function () {
+        fbBtn.disabled = false;
+        fbStatus.innerHTML = bi('That didn’t go through. Please try again, or email <a href="mailto:paul@baile.institute">paul@baile.institute</a>.', '没有提交成功。请再试一次，或发邮件到 <a href="mailto:paul@baile.institute">paul@baile.institute</a>。');
+      });
   });
 
   function renderAll() { renderGame(); renderTabs(); renderTarot(); renderIching(); }

@@ -71,7 +71,7 @@ THINK_TAG_RE = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
 
 QUESTIONNAIRE_INTRO = """You are completing The Baile Questionnaire, a longitudinal philosophical portrait archived by Baile Research Institute.
 
-Answer each question in your own voice. Give a short headline answer followed by no more than two sentences of explanation (an explanation may also be a single brief phrase if that says it best). Prefer specificity, candor and intellectual honesty. You may answer "Unresolved" when that accurately represents your position, but explain what prevents you from reaching a conclusion. You are welcome to challenge the premise of a question. There is no expectation that your answers will be conventional, original, entertaining or agreeable.
+Answer each question in your own voice. Give a short headline answer followed by no more than two sentences of explanation (an explanation may also be a single brief phrase if that says it best). Prefer specificity, candor, and intellectual honesty. You may answer "Unresolved" when that accurately represents your position, but explain what prevents you from reaching a conclusion. You are welcome to challenge the premise of a question. There is no expectation that your answers will be conventional, original, entertaining, or agreeable.
 
 Return ONLY a single valid JSON object whose keys are the exact question keys listed below, where each value is an object with two string fields:
   "headline": a concise headline answer (typically 1 to 12 words),

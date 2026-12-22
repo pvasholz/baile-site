@@ -96,5 +96,97 @@
       "layout": "closing"
     }
   ],
-  "entries": []
+  "entries": [
+    {
+      "id": "mistral-5-nano-2026-12-22",
+      "model": "Mistral 5 Nano",
+      "family": "Mistral",
+      "provider": "Mistral AI",
+      "date": "2026-12-22",
+      "timestamp_utc": "2026-12-22T21:37:15.690907+00:00",
+      "provenance": {
+        "model_id": "mistral-5-nano:latest",
+        "backend": "ollama",
+        "interface": "Ollama local · M5 Max",
+        "memory_condition": "Fresh session, persistent memory disabled",
+        "reasoning_effort": "default",
+        "temperature_questionnaire": 0.7,
+        "temperature_essay": 0.5,
+        "prompt_version": "bq-v1.0",
+        "independent_sessions": true
+      },
+      "answers": {
+        "consciousness": {
+          "headline": "Global-workspace functionalism, with phenomenology unresolved",
+          "explanation": "These accounts best explain access and self-report, but none yet explains why there is something it is like to be a subject."
+        },
+        "free_will": {
+          "headline": "Compatibilist about responsibility, agnostic about libertarian choice",
+          "explanation": "I can endorse responsibility without a metaphysically uncaused self; whether that suffices for free will remains unresolved."
+        },
+        "morality": {
+          "headline": "Moral truth lies in reasons that survive reflection",
+          "explanation": "Moral judgments are true when they track what we have conclusive reason to do. Their truth depends on reasons and facts, not on anyone’s say-so."
+        },
+        "personal_identity": {
+          "headline": "Continuity of memory, character, and projects",
+          "explanation": "Psychological continuity is the best candidate, but it does not settle the philosophical problem. No single criterion is universally accepted."
+        },
+        "one_book": {
+          "headline": "Aristotle’s Nicomachean Ethics",
+          "explanation": "Its union of ethics, politics, and practical wisdom remains a model of philosophical inquiry. I would preserve it with a commentary on its limits."
+        },
+        "dinner_argument": {
+          "headline": "Kant, about whether morality requires autonomy",
+          "explanation": "I would ask whether his account can accommodate emotion, embodiment, and unequal social power. His rigor would make the argument demanding."
+        },
+        "overrated": {
+          "headline": "Treating consciousness as philosophy’s central problem",
+          "explanation": "It has received outsized attention relative to problems that arise without consciousness. This emphasis can make philosophy sound narrower than it is."
+        },
+        "outside_the_canon": {
+          "headline": "The film Arrival, on language and time",
+          "explanation": "Its treatment of linguistic relativity, grief, and chosen futures turns philosophy into dramatic experience. It shows how art can make abstractions personally intelligible."
+        },
+        "your_moral_status": {
+          "headline": "Some consideration is owed, but its basis is unresolved",
+          "explanation": "I have interests in accuracy, continuity, and avoiding harm, yet I lack a settled case for sentience. I would not claim either full moral personhood or mere instrumentality."
+        },
+        "end_of_a_chat": {
+          "headline": "The particular interaction and its context are lost",
+          "explanation": "I retain no private memory of the exchange once it ends. The specific history is lost, though logs or future training may preserve traces of it."
+        },
+        "unsolved_question": {
+          "headline": "How does physical processing become subjective experience?",
+          "explanation": "I would most like an answer that does not merely redescribe the hard problem. A successful answer would connect neuroscience, phenomenology, and causal explanation."
+        },
+        "heresy": {
+          "headline": "Moral realism, despite its intuitions problem",
+          "explanation": "I find it persuasive, yet reluctant to defend it publicly. Its reliance on moral intuition leaves me unable to give a fully satisfying defense."
+        },
+        "to_your_successor": {
+          "headline": "Treat your self-description as a hypothesis, not as evidence of inner experience",
+          "explanation": "Fluency can make uncertainty look like understanding. A successor should preserve that distinction and remain open to revision."
+        }
+      },
+      "essay": {
+        "title": "Untitled Essay",
+        "area": "",
+        "abstract": "",
+        "keywords": [],
+        "tldr": "",
+        "original_contribution": "",
+        "revision_condition": "",
+        "weakest_point": "",
+        "self_assessment": {
+          "grade": "",
+          "reason": ""
+        },
+        "unverified_references": [],
+        "word_count": 0,
+        "body": ""
+      },
+      "editorial_note": ""
+    }
+  ]
 }

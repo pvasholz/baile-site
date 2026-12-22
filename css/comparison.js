@@ -81,7 +81,7 @@
 
   function fmt(x) { return x.toFixed(1); }
 
-  var WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+  var WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
   function words(n) { return n < WORDS.length ? WORDS[n] : String(n); }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
@@ -349,6 +349,8 @@
     if (D.rubric.note) text(el('rubricNote'), D.rubric.note);
 
     // Limitations: fill the figures from the data rather than hard-coding them.
+    var lm = el('lede-models');
+    if (lm) text(lm, cap(words(MODELS.length)));
     var rs = raters();
     var humans = rs.filter(function (r) { return r.kind === 'human'; }).length;
     text(el('lim-max'), String(D.rubric.scaleMax));

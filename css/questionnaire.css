@@ -19,6 +19,28 @@
   line-height: var(--lh-snug);
 }
 
+.bq-about {
+  max-width: var(--measure);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+.bq-about .br-eyebrow { margin-bottom: var(--space-2); }
+.bq-about p {
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-loose);
+  color: var(--fg-muted);
+  margin: 0 0 var(--space-3);
+}
+.bq-about p:last-child { margin-bottom: 0; }
+.bq-about a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+.bq-about a:hover { color: var(--link-hover); text-decoration-color: var(--link-hover); }
+
 /* -------- controls -------- */
 .bq-controls {
   display: flex; flex-wrap: wrap; gap: var(--space-5) var(--space-7);

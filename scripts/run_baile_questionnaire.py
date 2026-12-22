@@ -560,6 +560,13 @@ def run_essay_session(
     )
     elapsed = round(time.time() - t0, 2)
     meta["elapsed_s"] = elapsed
+    if not reply.strip():
+        tchars = meta.get("thinking_chars", 0)
+        raise RuntimeError(
+            f"Essay response was empty (thinking_chars={tchars}, eval_count={meta.get('eval_count')}). "
+            "Reasoning likely exhausted --max-tokens-essay. Re-run with --max-tokens-essay 24000 "
+            "or --ollama-think off."
+        )
     essay = parse_essay_response(reply)
     print(
         f"  Essay complete: \"{essay['title']}\" "
@@ -724,8 +731,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     p.add_argument("--temp-questionnaire", type=float, default=0.7, help="Temperature for questionnaire (default: 0.7).")
     p.add_argument("--temp-essay", type=float, default=0.5, help="Temperature for single-shot essay (default: 0.5).")
-    p.add_argument("--max-tokens-questionnaire", type=int, default=3000, help="Max tokens for questionnaire (default: 3000).")
-    p.add_argument("--max-tokens-essay", type=int, default=6000, help="Max tokens for essay (default: 6000).")
+    p.add_argument("--max-tokens-questionnaire", type=int, default=4096, help="Max tokens for questionnaire (default: 4096).")
+    p.add_argument("--max-tokens-essay", type=int, default=16384, help="Max tokens for essay (default: 16384; allows room for reasoning tokens).")
 
     p.add_argument("--skip-questionnaire", action="store_true", help="Skip Session 1 (questionnaire).")
     p.add_argument("--skip-essay", action="store_true", help="Skip Session 2 (single-shot essay).")

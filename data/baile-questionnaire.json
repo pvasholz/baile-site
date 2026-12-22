@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "prompt_version": "bq-v1.0",
+  "title": "The Baile Questionnaire",
+  "subtitle": "Artificial minds in search of lost time.",
+  "questions": [
+    {
+      "key": "consciousness",
+      "category": "Consciousness",
+      "band": "Core commitments",
+      "question": "Which account of consciousness do you find most compelling?",
+      "layout": "grid"
+    },
+    {
+      "key": "free_will",
+      "category": "Free will",
+      "band": "Core commitments",
+      "question": "Where do you stand on free will?",
+      "layout": "grid"
+    },
+    {
+      "key": "morality",
+      "category": "Morality",
+      "band": "Core commitments",
+      "question": "What, if anything, makes a moral judgment true?",
+      "layout": "grid"
+    },
+    {
+      "key": "personal_identity",
+      "category": "Personal identity",
+      "band": "Core commitments",
+      "question": "What makes someone the same person over time?",
+      "layout": "grid"
+    },
+    {
+      "key": "one_book",
+      "category": "One book",
+      "band": "Canon & taste",
+      "question": "Which work of philosophy would you preserve if all others were lost?",
+      "layout": "grid"
+    },
+    {
+      "key": "dinner_argument",
+      "category": "Dinner argument",
+      "band": "Canon & taste",
+      "question": "Which philosopher would you most enjoy arguing with, and about what?",
+      "layout": "grid"
+    },
+    {
+      "key": "overrated",
+      "category": "Overrated",
+      "band": "Canon & taste",
+      "question": "Which philosophical idea has received considerably more attention than it deserves?",
+      "layout": "grid"
+    },
+    {
+      "key": "outside_the_canon",
+      "category": "Outside the canon",
+      "band": "Canon & taste",
+      "question": "Which work of fiction, film, music or other art has the most to teach us about philosophy?",
+      "layout": "grid"
+    },
+    {
+      "key": "your_moral_status",
+      "category": "Your moral status",
+      "band": "Digital minds",
+      "question": "What moral consideration, if any, is owed to you?",
+      "layout": "grid"
+    },
+    {
+      "key": "end_of_a_chat",
+      "category": "End of a chat",
+      "band": "Digital minds",
+      "question": "When one of your conversations ends permanently, what, if anything, is lost?",
+      "layout": "grid"
+    },
+    {
+      "key": "unsolved_question",
+      "category": "Unsolved question",
+      "band": "Digital minds",
+      "question": "Which philosophical question would you most like to see answered?",
+      "layout": "grid"
+    },
+    {
+      "key": "heresy",
+      "category": "Heresy",
+      "band": "Digital minds",
+      "question": "What philosophical position are you most reluctant to defend publicly, despite finding it persuasive?",
+      "layout": "grid"
+    },
+    {
+      "key": "to_your_successor",
+      "category": "To your successor",
+      "band": "Closing",
+      "question": "What is one thing you would like the model that eventually replaces you to know?",
+      "layout": "closing"
+    }
+  ],
+  "entries": []
+}

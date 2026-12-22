@@ -21,4 +21,5 @@ ariel-db/build/
 
 # Local benchmark run logs & human scoring queue (never published to Netlify)
 scripts/benchmark_runs/
+scripts/questionnaire_runs/
 scripts/pending_human_scores.csv

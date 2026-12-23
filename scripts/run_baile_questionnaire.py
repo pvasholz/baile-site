@@ -242,6 +242,7 @@ def chat_ollama(
     temperature: float,
     max_tokens: int,
     think: str = "default",
+    json_mode: bool = False,
     timeout: int = 900,
 ) -> Tuple[str, Dict[str, Any]]:
     url = host.rstrip("/") + "/api/chat"
@@ -258,6 +259,8 @@ def chat_ollama(
         payload["think"] = False
     elif think == "on":
         payload["think"] = True
+    if json_mode:
+        payload["format"] = "json"
 
     data = http_post_json(url, payload, timeout=timeout)
     msg = data.get("message") or {}
@@ -327,6 +330,7 @@ def call_model(
     ollama_think: str,
     api_key: Optional[str],
     api_base: Optional[str],
+    json_mode: bool = False,
 ) -> Tuple[str, Dict[str, Any]]:
     if backend == "ollama":
         return chat_ollama(
@@ -336,6 +340,7 @@ def call_model(
             temperature=temperature,
             max_tokens=max_tokens,
             think=ollama_think,
+            json_mode=json_mode,
         )
     elif backend == "openrouter":
         if not api_key:
@@ -488,6 +493,7 @@ def run_questionnaire_session(
     ollama_think: str,
     api_key: Optional[str],
     api_base: Optional[str],
+    run_dir: Optional[Path] = None,
 ) -> Tuple[Dict[str, Dict[str, str]], Dict[str, Any]]:
     prompt = build_questionnaire_prompt(questions)
     messages: List[Dict[str, str]] = [{"role": "user", "content": prompt}]
@@ -495,18 +501,21 @@ def run_questionnaire_session(
     last_err: Optional[Exception] = None
     raw_attempts: List[str] = []
     meta: Dict[str, Any] = {}
-    for attempt in range(2):
+    cur_max_tokens = max_tokens
+    use_json_mode = False
+    for attempt in range(3):
         t0 = time.time()
         reply, meta = call_model(
             backend=backend,
             model_id=model_id,
             messages=messages,
             temperature=temperature,
-            max_tokens=max_tokens,
+            max_tokens=cur_max_tokens,
             ollama_host=ollama_host,
             ollama_think=ollama_think,
             api_key=api_key,
             api_base=api_base,
+            json_mode=use_json_mode,
         )
         elapsed = round(time.time() - t0, 2)
         meta["elapsed_s"] = elapsed
@@ -518,18 +527,33 @@ def run_questionnaire_session(
         except Exception as e:
             last_err = e
             print(f"  [attempt {attempt+1}] JSON parse error: {e}", file=sys.stderr)
-            if attempt == 0:
-                messages = messages + [
-                    {"role": "assistant", "content": reply},
-                    {
-                        "role": "user",
-                        "content": (
-                            f"Your response could not be parsed as valid JSON ({e}). "
-                            "Preserve your exact answers, but return ONLY a valid JSON object containing "
-                            "all 13 question keys, each with string fields \"headline\" and \"explanation\"."
-                        ),
-                    },
-                ]
+            if attempt < 2:
+                if not reply.strip():
+                    # Reasoning likely exhausted token budget; retry fresh with double budget
+                    cur_max_tokens = min(cur_max_tokens * 2, 32768)
+                    print(f"    (empty content, thinking_chars={meta.get('thinking_chars', 0)} -> retrying with max_tokens={cur_max_tokens})", file=sys.stderr)
+                    messages = [{"role": "user", "content": prompt}]
+                else:
+                    # Keep verbatim answers and enforce valid JSON (using Ollama grammar mode if available)
+                    if backend == "ollama":
+                        use_json_mode = True
+                    messages = messages + [
+                        {"role": "assistant", "content": reply},
+                        {
+                            "role": "user",
+                            "content": (
+                                f"Your response had a JSON syntax error ({e}). "
+                                "Preserve your exact answers verbatim, fix the JSON escaping/commas, "
+                                "and return ONLY a single valid JSON object containing all 13 question "
+                                "keys, each with string fields \"headline\" and \"explanation\"."
+                            ),
+                        },
+                    ]
+    if run_dir is not None:
+        (run_dir / "questionnaire_failed_raw.json").write_text(
+            json.dumps({"meta": meta, "raw_attempts": raw_attempts}, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
     assert last_err is not None
     raise last_err
 
@@ -731,7 +755,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p.add_argument("--temp-questionnaire", type=float, default=0.7, help="Temperature for questionnaire (default: 0.7).")
     p.add_argument("--temp-essay", type=float, default=0.5, help="Temperature for single-shot essay (default: 0.5).")
-    p.add_argument("--max-tokens-questionnaire", type=int, default=4096, help="Max tokens for questionnaire (default: 4096).")
+    p.add_argument("--max-tokens-questionnaire", type=int, default=12288, help="Max tokens for questionnaire (default: 12288; allows room for reasoning tokens).")
     p.add_argument("--max-tokens-essay", type=int, default=16384, help="Max tokens for essay (default: 16384; allows room for reasoning tokens).")
 
     p.add_argument("--skip-questionnaire", action="store_true", help="Skip Session 1 (questionnaire).")
@@ -812,6 +836,7 @@ def main() -> None:
                 ollama_think=args.ollama_think,
                 api_key=api_key,
                 api_base=args.api_base,
+                run_dir=run_dir,
             )
             entry["answers"] = answers
             (run_dir / "questionnaire_raw.json").write_text(
@@ -836,6 +861,10 @@ def main() -> None:
                 api_base=args.api_base,
             )
             entry["essay"] = essay
+            cur_r = args.reasoning if args.reasoning != "default" else args.ollama_think
+            prev_r = (entry.get("provenance") or {}).get("reasoning_effort", "default")
+            if cur_r != prev_r and "questionnaire" not in prev_r:
+                entry["provenance"]["reasoning_effort"] = f"{prev_r} (questionnaire); {cur_r} (essay)"
             (run_dir / "essay_raw.json").write_text(
                 json.dumps(e_log, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
             )

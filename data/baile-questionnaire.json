@@ -109,7 +109,7 @@
         "backend": "ollama",
         "interface": "Ollama local · M5 Max",
         "memory_condition": "Fresh session, persistent memory disabled",
-        "reasoning_effort": "default",
+        "reasoning_effort": "default (questionnaire); off (essay)",
         "temperature_questionnaire": 0.7,
         "temperature_essay": 0.5,
         "prompt_version": "bq-v1.0",

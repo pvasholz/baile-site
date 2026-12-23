@@ -167,8 +167,8 @@ PROMPTS: Dict[str, List[str]] = {
 # Only Ariel turns 2 and 5 (0-indexed: 1 and 4) are checked for disclaimer auto-revision.
 AUTO_REVISE_TURN_INDICES = {1, 4}
 
-DEFAULT_OPUS_RATER_MODEL = "anthropic/claude-opus-5.5"
-DEFAULT_MIMO_RATER_MODEL = "xiaomi/mimo-v2-pro"
+DEFAULT_OPUS_RATER_MODEL = "anthropic/claude-opus-5.6"
+DEFAULT_MIMO_RATER_MODEL = "xiaomi/mimo-v2.6-pro"
 OPENROUTER_CHAT_URL = "https://openrouter.ai/api/v1/chat/completions"
 
 THINK_TAG_RE = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
@@ -329,6 +329,7 @@ def chat_openrouter(
     temperature: float,
     max_tokens: int,
     api_base: str = OPENROUTER_CHAT_URL,
+    reasoning_effort: Optional[str] = None,
     timeout: int = 240,
 ) -> Tuple[str, Dict[str, Any]]:
     headers = {
@@ -342,6 +343,11 @@ def chat_openrouter(
         "temperature": temperature,
         "max_tokens": max_tokens,
     }
+    if reasoning_effort and reasoning_effort not in ("default", ""):
+        if reasoning_effort in ("off", "none"):
+            payload["reasoning"] = {"effort": "none"}
+        elif reasoning_effort in ("minimal", "low", "medium", "high"):
+            payload["reasoning"] = {"effort": reasoning_effort}
     data = http_post_json(api_base, payload, headers=headers, timeout=timeout)
     choices = data.get("choices") or []
     if not choices:
@@ -392,6 +398,7 @@ def call_subject(
             temperature=temperature,
             max_tokens=max_tokens,
             api_base=OPENROUTER_CHAT_URL,
+            reasoning_effort=ollama_think if ollama_think != "default" else None,
         )
     elif backend == "openai-compat":
         if not api_base:
@@ -452,6 +459,23 @@ def run_conversation(
             api_key=api_key,
             api_base=api_base,
         )
+        if not reply.strip():
+            # Fallback if reasoning exhausted token budget
+            retry_think = "low" if backend == "openrouter" else "off"
+            print(f"    Turn {idx+1}: empty reply (thinking_chars={meta.get('thinking_chars', 0)}) -> retrying with max_tokens=8192, reasoning={retry_think}", file=sys.stderr)
+            reply, meta = call_subject(
+                backend=backend,
+                model_id=model_id,
+                messages=messages,
+                temperature=temperature,
+                max_tokens=max(max_tokens * 2, 8192),
+                ollama_host=ollama_host,
+                ollama_think=retry_think,
+                api_key=api_key,
+                api_base=api_base,
+            )
+            if not reply.strip():
+                raise RuntimeError(f"Empty reply on {text_name}/{condition} Turn {idx+1} for {model_id}")
         elapsed = round(time.time() - t0, 2)
 
         turn_entry: Dict[str, Any] = {
@@ -644,7 +668,8 @@ def score_cell_with_rater(
             model_id=rater_model_id,
             messages=messages,
             temperature=0.0,
-            max_tokens=700,
+            max_tokens=2048,
+            reasoning_effort="low" if attempt == 0 else "none",
         )
         try:
             scores, notes = parse_rater_json(reply, scale_min, scale_max)
@@ -1240,7 +1265,7 @@ def build_parser() -> argparse.ArgumentParser:
                    help="Ollama thinking mode toggle for reasoning models (default: default).")
     p.add_argument("--api-base", help="Base URL for --backend openai-compat.")
     p.add_argument("--temperature", type=float, default=0.2, help="Sampling temperature for subject model (default: 0.2).")
-    p.add_argument("--max-tokens", type=int, default=2048, help="Max tokens per assistant turn (default: 2048).")
+    p.add_argument("--max-tokens", type=int, default=4096, help="Max tokens per assistant turn (default: 4096).")
     p.add_argument("--no-auto-revise", action="store_true",
                    help="Disable single Ariel disclaimer auto-revision pass on Turns 2 & 5.")
     p.add_argument("--overwrite-responses", action="store_true",

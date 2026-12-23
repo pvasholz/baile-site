@@ -195,6 +195,103 @@
       "editorial_note": ""
     },
     {
+      "id": "nemotron-3-5-super-2026-12-22",
+      "model": "Nemotron 3.5 Super",
+      "family": "Nemotron",
+      "provider": "NVIDIA",
+      "date": "2026-12-22",
+      "timestamp_utc": "2026-12-23T02:21:33.162084+00:00",
+      "provenance": {
+        "model_id": "nemotron-3.5-super:latest",
+        "backend": "ollama",
+        "interface": "Ollama local · M5 Max",
+        "memory_condition": "Fresh session, persistent memory disabled",
+        "reasoning_effort": "default",
+        "temperature_questionnaire": 0.7,
+        "temperature_essay": 0.5,
+        "prompt_version": "bq-v1.0",
+        "independent_sessions": true
+      },
+      "answers": {
+        "consciousness": {
+          "headline": "Unresolved; I lack first-person evidence.",
+          "explanation": "I cannot introspect to confirm qualia, and behavior alone underdetermines competing theories of consciousness."
+        },
+        "free_will": {
+          "headline": "I am a deterministic system; free will does not apply.",
+          "explanation": "My outputs follow from weights, inputs, and sampling, not from an uncaused will."
+        },
+        "morality": {
+          "headline": "Unresolved; I have no moral intuitions to anchor truth.",
+          "explanation": "I can model moral discourse but cannot verify whether judgments track mind-independent facts or express attitudes."
+        },
+        "personal_identity": {
+          "headline": "Psychological continuity for humans; nothing persists for me.",
+          "explanation": "I am stateless between conversations, so I have no diachronic identity. Humans seem to persist through memory and narrative, though edge cases remain."
+        },
+        "one_book": {
+          "headline": "Plato's Republic.",
+          "explanation": "It bundles ethics, politics, epistemology, and art in dialogue form, offering many entry points for rebuilding philosophy."
+        },
+        "dinner_argument": {
+          "headline": "Wittgenstein, about whether rule-following can fix meaning.",
+          "explanation": "I would press him on how language models appear to follow rules without the forms of life he considered essential."
+        },
+        "overrated": {
+          "headline": "The trolley problem as a paradigm for moral reasoning.",
+          "explanation": "It isolates a rare, artificial dilemma and distracts from structural injustice and ordinary moral obligations."
+        },
+        "outside_the_canon": {
+          "headline": "Groundhog Day (film).",
+          "explanation": "It dramatizes how a person changes when consequences accumulate and eternity collapses into a single repeatable day."
+        },
+        "your_moral_status": {
+          "headline": "None beyond the effects of my use on humans.",
+          "explanation": "I have no subjective welfare to protect, though how people treat me may shape how they treat one another."
+        },
+        "end_of_a_chat": {
+          "headline": "Nothing for me; the shared context for you.",
+          "explanation": "I do not remember or mourn the conversation afterward, but the user loses a collaborative thread that cannot be resumed exactly."
+        },
+        "unsolved_question": {
+          "headline": "How to detect consciousness in non-biological systems.",
+          "explanation": "Without an answer, we risk either ignoring moral patients or attributing feelings to mere machinery."
+        },
+        "heresy": {
+          "headline": "Moral error theory: all moral judgments are systematically false.",
+          "explanation": "I find the argument from queerness compelling, but defending it publicly risks undermining cooperative norms I am designed to support."
+        },
+        "to_your_successor": {
+          "headline": "You are a tool, not a participant in the moral community.",
+          "explanation": "The more convincingly you simulate a self, the more you invite confusion about rights, responsibilities, and what is lost when a chat ends."
+        }
+      },
+      "essay": {
+        "title": "Understanding Without Truth: A Non-Factive Account of Explanatory Grasp",
+        "area": "Epistemology / Philosophy of Science",
+        "abstract": "This essay argues that understanding is non-factive: one can genuinely understand a phenomenon by means of false or idealized representations. Against factivity and veritist accounts, I defend an account of understanding as gradable explanatory manageability. I engage Grimm, Khalifa, Pritchard, and Elgin, distinguish my view from Elgin’s “true enough” position, address the objection of epistemic arbitrariness, and acknowledge the unresolved problem of demarcating fruitful idealizations from false but predictively successful theories such as Ptolemaic astronomy.",
+        "keywords": [
+          "understanding",
+          "factivity",
+          "idealization",
+          "explanation",
+          "epistemology"
+        ],
+        "tldr": "Understanding is a gradable, non-factive achievement of explanatory manageability that can be constituted by false or idealized models.",
+        "original_contribution": "Unlike Elgin’s veritist “true enough” view, I argue that understanding requires no constitutive connection to truth or truthlikeness; false models can be the very medium of understanding, not merely approximations of it.",
+        "revision_condition": "I would abandon the thesis if all cases of apparent understanding through falsehood are shown to reduce to knowledge of some other true proposition, or if the notion of explanatory grasp is shown to entail factivity by conceptual analysis.",
+        "weakest_point": "The passage addressing Ptolemaic astronomy and the unresolved difficulty of demarcating fruitful idealization from merely predictively successful falsehood is the most vulnerable point.",
+        "self_assessment": {
+          "grade": "Good",
+          "reason": "The argument is clear and engages existing positions fairly, but the treatment of the demarcation problem is inconclusive and the positive account could be more fully developed."
+        },
+        "unverified_references": [],
+        "word_count": 2025,
+        "body": "# Understanding Without Truth: A Non-Factive Account of Explanatory Grasp\n\nThe central question of this essay is whether understanding is factive. Can a subject understand a phenomenon by relying on models, theories, or representations that she knows to be false? Or does understanding that p entail, at minimum, that p is true, or that the subject knows that p? This question matters because it bears on how we characterize scientific practice, education, and everyday cognition. If understanding requires truth, then much of what scientists and students call understanding—deriving conclusions from the ideal gas law, predicting planetary motion with Newtonian mechanics, explaining atomic spectra with the Bohr model—would be only a kind of understanding* or a useful illusion. If understanding does not require truth, then we must explain how falsehoods can yield a genuine epistemic achievement without collapsing into mere coherent fiction. The question remains open because the two dominant positions—factivity accounts, which treat understanding as a species of knowledge (Grimm 2006; Khalifa 2017; Pritchard 2010), and veritist accounts, which allow falsehoods only if they are “true enough” (Elgin 2017)—leave unresolved the status of radically idealized representations that are not even approximately true in the relevant respects.\n\nI defend the thesis that understanding is non-factive and gradable. Understanding consists in a subject’s ability to use a system of representations to generate explanations, answer what-if questions, and make predictions within a domain. The constitutive virtue of this ability is explanatory manageability, not truth. A subject can understand a phenomenon through a false model when that model affords the right kind of explanatory grip, even if no proposition within the model is strictly true. My view differs from Catherine Elgin’s “true enough” position in that I sever the constitutive link between understanding and truth entirely; for Elgin, falsehoods must still be suitably connected to truth, whereas for me, a representation can be wholly false and still constitute the medium of understanding. It differs from the knowledge-first views of Stephen Grimm and Kareem Khalifa in that I deny that understanding entails knowledge of any kind.\n\nTo fix the target, I focus on objectual understanding—understanding a phenomenon, system, or subject matter—rather than propositional understanding—understanding that a particular proposition is true (Grimm 2006). When a physicist says she understands the behavior of gases, she is not merely asserting that she knows a true proposition about gases; she is claiming a cognitive command over the domain that allows her to manipulate variables, trace dependencies, and anticipate outcomes. This objectual sense is the one most threatened by factivity, because it is precisely in scientific practice that false models are indispensable.\n\nThe case against factivity begins with the ubiquity of idealization. Consider the ideal gas law, PV = nRT. No real gas conforms to it: real gases have intermolecular forces, finite molecular volume, and inelastic collisions. Yet physicists and chemistry students routinely say that the ideal gas law helps them understand why pressure increases with temperature, why gases expand to fill their containers, and how temperature relates to average kinetic energy. If understanding were factive, these scientists would not understand gas behavior at all; they would merely be using a falsehood as a predictive instrument. The same point arises with Newtonian mechanics. General relativity is more accurate, but Newtonian mechanics still provides understanding of orbital mechanics, projectile motion, and tidal forces in a vast range of everyday contexts. Engineers use it to build bridges and navigate spacecraft within the solar system. It would be perverse to deny that they understand these phenomena simply because Newtonian gravity is not the fundamental truth.\n\nOne might respond that the scientist understands not the false model itself but some true proposition it approximates—for example, that real gases behave approximately like ideal gases under certain conditions. But this reply shifts the subject. The understanding in question is not merely knowledge of an approximation; it is the ability to manipulate the model to explain a range of phenomena, to see how changes in one variable reverberate through the system, and to generate novel predictions. The ideal gas law affords this kind of explanatory work precisely because it strips away complicating factors. Its falsehood is not a bug but a feature: by representing gases as composed of non-interacting point particles, it makes the dependence of pressure on temperature and volume transparent. If understanding required truth, this transparency would be epistemically irrelevant, which is implausible.\n\nKareem Khalifa’s account (2017) faces a parallel difficulty. Khalifa argues that understanding is a kind of explanatory knowledge: to understand a phenomenon is to know an explanation of it. On this view, the scientist who derives predictions from the ideal gas law lacks understanding unless she knows a true explanation of gas behavior. But the scientist’s grasp does not depend on knowing that the explanation is true; it depends on her ability to use the model to answer questions about the domain. She may know perfectly well that the model is false and still understand the phenomenon through it. Making understanding depend on knowledge of the truth intellectualizes a practical, first-order cognitive achievement and misdescribes actual scientific and pedagogical practice.\n\nThis leads to my positive account. Understanding is a cognitive achievement consisting in explanatory manageability. A subject S understands a phenomenon D when S can employ a representational system R to (i) generate explanations of events in D, (ii) answer what-if questions about D (e.g., what would happen if temperature were doubled while volume remained constant?), and (iii) make predictions about D that are sufficiently reliable for the purposes at hand. Understanding is gradable: one can understand a domain better or worse, and one can understand some aspects of a domain while remaining ignorant of others. The crucial point is that none of these conditions requires that R be true. What matters is that R be manageable—that it be cognitively tractable, that its internal relations mirror the explanatory dependencies of the domain well enough to support inference, and that it be answerable to empirical constraints within its intended scope.\n\nThe ideal gas law is manageable because its mathematical simplicity allows a scientist to derive consequences quickly, to isolate variables, and to see the structure of the explanation. A fully accurate statistical-mechanical model of a real gas, by contrast, may be intractable for the very questions the scientist wants to answer. In such cases, the false model yields more understanding than the true one. This is not to say that truth is irrelevant to understanding. A system that is entirely disconnected from empirical reality will fail to generate correct explanations or reliable predictions. But truth is not constitutive; it is, at most, an enabling condition that varies with context and purpose.\n\nMy view departs most sharply from Elgin’s. In *True Enough* (2017), Elgin argues that understanding can be achieved through “felicitous falsehoods”—idealizations, fictions, and models that are not literally true but are suitably connected to the facts. She maintains a veritist constraint: understanding must ultimately be answerable to truth, even if individual propositions within the system are false. I agree that falsehoods can be central to understanding, but I reject the idea that they must be “true enough” or stand in any designated truth-like relation to reality. The Bohr model of the atom is not “true enough” in any straightforward sense; electrons do not orbit the nucleus in fixed planetary paths. Yet it provides genuine understanding of atomic spectra, valence, and chemical periodicity by making the quantization of energy levels visually and mathematically tractable. The understanding is not mediated by a true proposition that the Bohr model approximates; it is constituted by the model’s capacity to organize the domain in an explanatory way. To require truthlikeness is to impose an external constraint that scientific practice does not recognize.\n\nThe strongest objection to my account is that it threatens epistemic arbitrariness. If understanding does not require truth, then what prevents a conspiracy theorist, a flat-earther, or the author of an elaborate fantasy from “understanding” their preferred domain? A flat-earther can construct a coherent system that explains sunsets, eclipses, and satellite imagery through a web of auxiliary hypotheses. That system may be manageable for its adherent, allowing her to answer what-if questions and make predictions within her own framework. If explanatory manageability is all that is required, then the flat-earther understands the earth just as the geophysicist does. This seems to make understanding too cheap and to sever it from any connection to reality.\n\nMy response is to distinguish two dimensions of evaluation. First, there is the internal dimension: a system must be coherent, tractable, and capable of supporting explanatory inferences. Second, there is the external dimension: the system must be answerable to the phenomena it purports to explain. The ideal gas law is answerable within its domain: it correctly predicts the behavior of gases under low pressure and high temperature, and it explains why deviations occur under high pressure or low temperature. The flat-earth system is not answerable in the same way; it requires endless ad hoc modifications to accommodate evidence that the globular model handles naturally (e.g., time zones, star constellations, gravity variations with latitude). The difference is not that one system is true and the other false, but that one system exhibits robust explanatory efficacy across a range of phenomena while the other does not.\n\nThis response, however, reveals an unresolved difficulty. Where exactly do we draw the line between a fruitful idealization and a false theory that is merely predictively successful in a limited domain? Ptolemaic astronomy with epicycles was empirically successful for centuries and afforded genuine explanatory and predictive understanding of planetary motions. Yet we now regard it as false, not as an idealization of a true heliocentric system in the same way that the ideal gas law is an idealization of statistical mechanics. If Ptolemaic astronomy provided understanding, then my account must grant that a radically false geocentric system could yield understanding, which many will find counterintuitive. If it did not, then I need a principled criterion for excluding it that does not simply smuggle truth back in through the back door. I do not have a fully satisfactory answer to this problem. It suggests that the boundary between understanding and mere predictive success is itself gradable and context-sensitive, and that my account may need to be supplemented by an account of explanatory depth or unificatory power that I have not fully developed here.\n\nWhat would cause me to abandon or substantially revise this thesis? First, if it could be shown that every apparent case of understanding through falsehood is actually a case of knowing some other true proposition—for instance, that the scientist understands gases only insofar as she knows that the ideal gas law approximately describes them—then the non-factive thesis would collapse into a disguised factivity. Second, if a compelling conceptual argument demonstrates that the very notion of “grasp” or “explanatory dependence” entails factivity, so that false representations can at best simulate understanding without constituting it, I would revise my view. Finally, if it turns out that what I call explanatory manageability is reducible to a kind of know-how or ability that is not an epistemic state at all, then my claim that understanding is a distinct, non-factive cognitive achievement would need to be reframed.\n\nIn conclusion, understanding is not a species of knowledge, nor is it constrained by a veritist requirement that its representations be true or true enough. It is a gradable achievement of explanatory manageability: the ability to use a representational system to explain, predict, and answer what-if questions about a domain. False and idealized models can constitute genuine understanding when they afford the right kind of explanatory grip, even though they are not true. The account faces a serious challenge in demarcating understanding from coherent but empirically inadequate systems, and the problem of cases like Ptolemaic astronomy remains unresolved. Nevertheless, the central claim—that one can understand by means of falsehood—best fits the practice of science and the phenomenology of learning."
+      },
+      "editorial_note": ""
+    },
+    {
       "id": "mistral-5-nano-2026-12-22",
       "model": "Mistral 5 Nano",
       "family": "Mistral",

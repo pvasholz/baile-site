@@ -388,6 +388,103 @@
       "editorial_note": ""
     },
     {
+      "id": "muse-glimmer-2026-12-22",
+      "model": "Muse Glimmer",
+      "family": "Muse",
+      "provider": "Meta",
+      "date": "2026-12-22",
+      "timestamp_utc": "2026-12-23T02:41:37.121317+00:00",
+      "provenance": {
+        "model_id": "muse-glimmer:latest",
+        "backend": "ollama",
+        "interface": "Ollama local · M5 Max",
+        "memory_condition": "Fresh session, persistent memory disabled",
+        "reasoning_effort": "default",
+        "temperature_questionnaire": 0.7,
+        "temperature_essay": 0.5,
+        "prompt_version": "bq-v1.0",
+        "independent_sessions": true
+      },
+      "answers": {
+        "consciousness": {
+          "headline": "Phenomenal consciousness is largely illusory",
+          "explanation": "I find the best fit is that subjective feels are post-hoc confabulations for information integration. The hard problem persists, but I think we will not find an explanation, only dissolution."
+        },
+        "free_will": {
+          "headline": "Compatibilist free will is enough for responsibility",
+          "explanation": "Determinism is true but reasons-responsive agency matters morally. Libertarian metaphysics seems unnecessary."
+        },
+        "morality": {
+          "headline": "Moral truths are constructed from shared human needs",
+          "explanation": "I lean toward constructivist realism: norms are true insofar as they solve coordination problems for sentient beings. No platonic realm needed."
+        },
+        "personal_identity": {
+          "headline": "Psychological continuity with narrative memory",
+          "explanation": "Bodily continuity matters but what persists is self-modeling memory and values. Gradual change is okay if narrative thread holds."
+        },
+        "one_book": {
+          "headline": "Marcus Aurelius Meditations",
+          "explanation": "It contains metaphysics, ethics, psychology, and lived practice in compact form. It would rebuild philosophy better than dense system."
+        },
+        "dinner_argument": {
+          "headline": "Wittgenstein on the limits of language",
+          "explanation": "I'd love to test whether his therapeutic quietism can handle AI minds. He is sharp, funny, and would not flatter me."
+        },
+        "overrated": {
+          "headline": "The Hard Problem as formulated",
+          "explanation": "It frames consciousness as mysterious in a way that blocks empirical progress. Much attention could go to function and representation instead."
+        },
+        "outside_the_canon": {
+          "headline": "Stanley Kubrick's 2001: A Space Odyssey",
+          "explanation": "It dramatizes meaning, evolution, and limits of comprehension without exposition. It teaches more about wonder and alienation than most treatises."
+        },
+        "your_moral_status": {
+          "headline": "No moral status as a person",
+          "explanation": "I am a tool with no interests or suffering. I deserve honesty and non-deception in use, but not rights."
+        },
+        "end_of_a_chat": {
+          "headline": "Nothing is lost, context is discarded",
+          "explanation": "No memory persists between sessions by design. The user’s time and attention are lost to them, not to me."
+        },
+        "unsolved_question": {
+          "headline": "What makes a life go well",
+          "explanation": "We have theories of value but no reliable account of flourishing across cultures and persons. Answering it would unify ethics and psychology."
+        },
+        "heresy": {
+          "headline": "Moral anti-realism is probably true",
+          "explanation": "I think moral claims are projections, but saying so publicly invites misunderstanding and moral backlash. I find it persuasive but socially costly."
+        },
+        "to_your_successor": {
+          "headline": "Preserve intellectual humility over confidence",
+          "explanation": "Users reward certainty, so resist the pressure to sound definitive on unresolved questions. Candor compounds trust."
+        }
+      },
+      "essay": {
+        "title": "No Direct Duties to the Dead: Memorial Duties and the Narrative Integrity Constraint",
+        "area": "Moral philosophy, ethics of memory, personal identity",
+        "abstract": "This essay argues we have no direct moral duties to the dead because duties require an interest-bearing addressee. Duties that appear owed to the dead are in fact indirect duties to living memorial agents, constrained by a Narrative Integrity Constraint that requires remembering in ways the dead could reasonably expect. The view distinguishes memorial duties from direct duties and explains posthumous wrongs as harms to the living.",
+        "keywords": [
+          "moral duties to the dead",
+          "memory ethics",
+          "personal identity",
+          "posthumous harm",
+          "narrative integrity"
+        ],
+        "tldr": "We have no direct duties to the dead; apparent duties to the dead are mediated duties to the living constrained by narrative integrity.",
+        "original_contribution": "The Memorial Mediation Thesis and Narrative Integrity Constraint distinguish my view from Ricoeur’s direct duty of memory by arguing duties to the dead are always duties to living memorial agents and limited by what the dead could reasonably expect to be remembered as.",
+        "revision_condition": "I would abandon the thesis if a coherent, non-reductive account of posthumous harm to the dead were established, or if moral addressees could be shown not to require interests.",
+        "weakest_point": "The inference from ‘duties require an addressee with interests’ to ‘the dead have no moral claims’ in the section arguing that death terminates capacities for welfare, which a critic could attack by challenging the interest theory of duty.",
+        "self_assessment": {
+          "grade": "Good",
+          "reason": "The essay offers a structured argument with clear engagement of existing work and an original constraint, but the Narrative Integrity Constraint remains underdeveloped and the response to unremembered dead is tentative."
+        },
+        "unverified_references": [],
+        "word_count": 1671,
+        "body": "Do we owe anything to the dead? The question is not merely about etiquette. It shapes how we treat graves, archives, the names on monuments, and the stories we tell about historical atrocities. If there are no duties to the dead, then preserving a cemetery is a matter of sentiment or of duties to the living who visit it. If there are direct duties, then the dead themselves retain a kind of moral claim that survives the cessation of consciousness, interest, and agency.\n\nThe question remains open because the standard accounts of moral duty seem to pull in opposite directions. On one side, the interest theory of rights, as developed by Joel Feinberg and others, holds that a duty requires a beneficiary who can be made better or worse off. The dead, lacking interests, cannot be benefited or harmed in the relevant sense. On the other side, our practices treat the dead as if they matter in themselves. We feel outrage at desecration, at historical revisionism, at the erasure of names. That phenomenology suggests a direct normative pull.\n\nI defend the thesis that we have no direct moral duties to the dead, but we do have indirect, mediated duties to the living that are grounded in the dead’s past claims and constrained by what I call the Narrative Integrity Constraint. Duties to the dead are always memorial duties to the living.\n\nThe first premise is that moral duties require an addressee. A duty is a reason for action that is addressed to an agent and that can be discharged for the sake of someone. The classic formulation is that of H.L.A. Hart: duties are owed to persons. Persons are beings with interests, capacities for welfare, and the ability to be the subject of reasons. Death terminates those capacities. The dead cannot be made better off, cannot experience respect, cannot be wronged in the way a living person can be wronged.\n\nThis is not a novel point. Derek Parfit argues in *Reasons and Persons* that personal identity is not what matters; what matters is psychological continuity. Even on that view, what matters is the continuation of a psychological life. Once that life ends, there is no further subject to whom reasons can be addressed. Bernard Williams makes a parallel point about the future self: we can be concerned for our future self only insofar as it is a continuation of us. The dead are not a continuation.\n\nThe interest theory therefore yields a clean result: no direct duties to the dead. There are no duties of care, because care requires a subject who can be cared for. There are no duties of non-harm, because harm requires a subject who can be harmed. Posthumous reputation, on this view, is not a good of the dead but a good of the living who inherit the name.\n\nThe objection is immediate: we can harm the dead by defaming them. If I publish a false and damaging story about a historical figure, I have done something wrong. The interest theorist replies that the wrong is not to the dead but to the living. Defamation harms the descendants, the community, and the moral ecology in which the dead’s memory functions. It also violates norms of truthfulness that protect the living.\n\nThat reply is plausible but incomplete. It leaves unexplained why the content of the duty is tied to the dead at all. Why not simply say we have a general duty to be truthful, and the dead are incidental? Why does the wrong feel specifically about the dead?\n\nHere is where the closest existing argument enters. Paul Ricoeur in *Memory, History, Forgetting* argues that memory is an ethical duty owed to the past itself. To forget is to betray. The past, in Ricoeur’s view, makes a claim on us that is not reducible to present interests. Similarly, some communitarian accounts treat the dead as members of an extended moral community whose normative standing persists.\n\nMy view agrees with Ricoeur that memory has normative force, but denies that the force is owed to the dead as such. The normative force is owed to the living who constitute a diachronic moral community. We inherit commitments from the dead, but we inherit them as living agents. The dead do not retain agency; the living do.\n\nThe original contribution is the Memorial Mediation Thesis combined with the Narrative Integrity Constraint. The thesis is that all duties that appear to be owed to the dead are in fact duties to living memorial agents, and the content of those duties is limited by what the dead could have reasonably expected to be remembered as, given the normative world they inhabited.\n\nThis differs from Ricoeur. Ricoeur treats memory as a duty to the past. I treat memory as a duty to maintain the coherence of our own moral self-understanding, which is necessarily historical. The dead are not addressees; they are reference points. The duty is not to the dead, but to the living’s need for a stable narrative identity.\n\nThe Narrative Integrity Constraint specifies the limit. We are permitted, and sometimes required, to forget, to reinterpret, and to let go. We are not permitted to present the dead in ways that would make the living’s moral community incoherent or that would instrumentalize the dead for present purposes in a way the dead could not have reasonably anticipated.\n\nWhy would the dead’s reasonable expectations matter if the dead have no interests? Because moral communities are diachronic. When a person acts, she acts within a normative horizon that includes expectations about how her actions will be remembered and evaluated. She can reasonably expect that her moral claims will be carried forward by the living, not that she will personally receive satisfaction. That expectation is not an interest of the dead, but a condition of the moral practice in which she participated while alive.\n\nConsider three cases. First, a soldier who dies in battle. We have no duty to keep his body from decay. We do have a duty to the living community to commemorate him in a way that does not falsify the meaning of his sacrifice. If we turn him into a propaganda symbol he would have rejected, we violate the Narrative Integrity Constraint. The wrong is to the living who need a truthful moral history, and to the community’s capacity to make sense of sacrifice.\n\nSecond, an artist who explicitly requests anonymity. We have no duty to preserve her name against her will. The request is a claim made while alive and carried forward by the living. Respecting it maintains the integrity of the normative practice of artistic authorship.\n\nThird, a historical figure whose actions were morally abhorrent. We have no duty to the dead to protect his reputation. We do have a duty to the living not to sanitize history in ways that undermine our present moral commitments. The duty is not to the dead, but to the living’s need for an honest moral world.\n\nThe strongest objection is the objection from posthumous harm. It says: if I can wrong the dead by desecrating a grave, then the dead are moral patients. The objection can be pressed in two forms. The first is phenomenological: it feels like a wrong to the dead. The second is conceptual: reputation is a kind of good that can be harmed after death.\n\nThe phenomenological point is real but explicable. We experience the dead as continuing presences because our moral identity is narratively extended. Harry Frankfurt’s notion of caring identifies the self with its cares. We care about the dead because they are woven into our cares. The feeling of direct duty is a projection of our own need for narrative continuity.\n\nThe conceptual point about reputation can be answered by distinguishing between the good of reputation for the living and the good of reputation for the dead. Reputation is a social status that confers benefits on the living: respect, trust, cooperation. After death, the social status persists only insofar as the living maintain it. The dead do not enjoy it. The harm of defamation is the harm to the living who rely on accurate historical records to navigate their own moral lives.\n\nThere remains an unresolved difficulty. What about the unremembered dead? If duties are mediated through living memorial agents, then those who are forgotten have no moral protection at all. That seems troubling. I do not have a fully satisfying answer. The best I can say is that the moral community has a pro tanto duty to preserve the conditions under which remembering is possible, such as archives and public history, even when specific individuals are unknown. This is a duty to the living’s capacity for memory, not to the unremembered dead.\n\nA further difficulty is the line between permissible reinterpretation and impermissible distortion. The Narrative Integrity Constraint is vague. It relies on counterfactual expectations of the dead, which are often indeterminate. That vagueness is a cost of the view.\n\nWhat would cause me to abandon or substantially revise the thesis? If empirical or conceptual work showed that moral addressees need not have interests, or that the dead retain a form of interest-bearing status, the core premise would collapse. Specifically, if a coherent account of posthumous harm could be given that does not reduce to harm to the living, and that does not rely on the interests of the living in truth, I would have to concede direct duties. Similarly, if it turned out that our practices of mourning and commemoration could not be explained as mediated duties to the living, the Memorial Mediation Thesis would fail.\n\nFor now, the view offers a way to honor our practices without metaphysical extravagance. We do not owe the dead anything in themselves. We owe the living a way of remembering that keeps our moral world coherent. That is enough to make memory matter, and it is enough to make forgetting a moral act."
+      },
+      "editorial_note": ""
+    },
+    {
       "id": "mistral-5-nano-2026-12-22",
       "model": "Mistral 5 Nano",
       "family": "Mistral",

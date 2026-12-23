@@ -472,6 +472,12 @@
 .bq-q-index li { border-top: 1px solid var(--border-faint); padding-top: var(--space-3); }
 .bq-q-index li:first-child { border-top: 0; padding-top: 0; }
 
+.bq-colophon {
+  margin: var(--space-5) 0 0;
+  font-size: var(--fs-meta);
+  color: var(--fg-subtle);
+}
+
 /* -------- responsive -------- */
 @media (max-width: 820px) {
   .bq-grid { grid-template-columns: 1fr; padding: var(--space-4) var(--space-5); }

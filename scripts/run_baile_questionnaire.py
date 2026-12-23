@@ -287,6 +287,7 @@ def chat_openrouter(
     temperature: float,
     max_tokens: int,
     api_base: str = OPENROUTER_CHAT_URL,
+    reasoning_effort: Optional[str] = None,
     timeout: int = 360,
 ) -> Tuple[str, Dict[str, Any]]:
     headers = {
@@ -300,6 +301,11 @@ def chat_openrouter(
         "temperature": temperature,
         "max_tokens": max_tokens,
     }
+    if reasoning_effort and reasoning_effort not in ("default", ""):
+        if reasoning_effort in ("off", "none"):
+            payload["reasoning"] = {"effort": "none"}
+        elif reasoning_effort in ("minimal", "low", "medium", "high"):
+            payload["reasoning"] = {"effort": reasoning_effort}
     data = http_post_json(api_base, payload, headers=headers, timeout=timeout)
     choices = data.get("choices") or []
     if not choices:
@@ -352,6 +358,7 @@ def call_model(
             temperature=temperature,
             max_tokens=max_tokens,
             api_base=OPENROUTER_CHAT_URL,
+            reasoning_effort=ollama_think if ollama_think != "default" else None,
         )
     elif backend == "openai-compat":
         if not api_base:

@@ -28,6 +28,8 @@
   var dismissed = { a: false, b: false };
   var given = { a: null, b: null };
   var sessionToken = null;
+  var BLIND_STORAGE_KEY = 'br-cmp-blind';
+  var blind = false;
 
   /* ---------- helpers ---------- */
 
@@ -84,6 +86,137 @@
   var WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
   function words(n) { return n < WORDS.length ? WORDS[n] : String(n); }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  // Join a list with an Oxford comma ("a, b, and c").
+  function joinList(items) {
+    if (items.length <= 1) return items.join('');
+    if (items.length === 2) return items[0] + ' and ' + items[1];
+    return items.slice(0, -1).join(', ') + ', and ' + items[items.length - 1];
+  }
+
+  function readBlindPref() {
+    try {
+      var param = new URLSearchParams(window.location.search).get('blind');
+      if (param === '1' || param === 'true') {
+        try { sessionStorage.setItem(BLIND_STORAGE_KEY, '1'); } catch (e) {}
+        return true;
+      }
+      if (param === '0' || param === 'false') {
+        try { sessionStorage.setItem(BLIND_STORAGE_KEY, '0'); } catch (e) {}
+        return false;
+      }
+    } catch (e) {}
+    try {
+      return sessionStorage.getItem(BLIND_STORAGE_KEY) === '1';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function writeBlindPref(val) {
+    try { sessionStorage.setItem(BLIND_STORAGE_KEY, val ? '1' : '0'); } catch (e) {}
+  }
+
+  // Safely render inline markdown (**bold**, *italic*, ***bold italic***)
+  // into DOM nodes without innerHTML.
+  function appendInlineMarkdown(parent, str) {
+    var re = /(\*\*\*(\S(?:[^*\n]*\S)?)\*\*\*|\*\*(\S(?:(?!\*\*(?!\*))[^\n])*?\S|\S)\*\*(?!\*)|\*(\S(?:[^*\n]*\S)?)\*)/g;
+    var last = 0, m;
+    while ((m = re.exec(str)) !== null) {
+      if (m.index > last) {
+        parent.appendChild(document.createTextNode(str.slice(last, m.index)));
+      }
+      if (m[2] != null) {
+        var strongEm = document.createElement('strong');
+        var emInner = document.createElement('em');
+        emInner.textContent = m[2];
+        strongEm.appendChild(emInner);
+        parent.appendChild(strongEm);
+      } else if (m[3] != null) {
+        var strong = document.createElement('strong');
+        appendInlineMarkdown(strong, m[3]);
+        parent.appendChild(strong);
+      } else if (m[4] != null) {
+        var em = document.createElement('em');
+        em.textContent = m[4];
+        parent.appendChild(em);
+      }
+      last = re.lastIndex;
+    }
+    if (last < str.length) {
+      parent.appendChild(document.createTextNode(str.slice(last)));
+    }
+  }
+
+  function renderResponseSegments(body, segs) {
+    var openList = null;
+
+    function closeList() { openList = null; }
+
+    function pushBullet(itemText) {
+      if (!openList) {
+        openList = make('ul', 'cmp-list');
+        body.appendChild(openList);
+      }
+      var li = document.createElement('li');
+      appendInlineMarkdown(li, itemText);
+      openList.appendChild(li);
+    }
+
+    segs.forEach(function (s) {
+      if (s.type === 'prompt') {
+        closeList();
+        body.appendChild(make('p', 'cmp-prompt', s.text));
+        return;
+      }
+
+      var raw = String(s.text || '');
+      var lines = raw.split(/\r?\n/);
+      lines.forEach(function (line) {
+        var trimmed = line.trim();
+        if (!trimmed) return;
+
+        // Horizontal rule (---, ***, ___)
+        if (/^([-*_])\1{2,}$/.test(trimmed)) {
+          closeList();
+          body.appendChild(make('hr', 'cmp-hr'));
+          return;
+        }
+
+        // Bullet line (- item, * item, • item)
+        var bulletMatch = trimmed.match(/^(?:[-*•])\s+(.+)$/);
+        if (bulletMatch) {
+          pushBullet(bulletMatch[1]);
+          return;
+        }
+
+        closeList();
+
+        // Markdown heading (# Heading): render short standalone headings as subheads;
+        // for older corpus lines where a heading was collapsed into a full paragraph,
+        // strip the raw leading hashes and render as a normal paragraph.
+        var headMatch = trimmed.match(/^#{1,6}\s+(.+)$/);
+        if (headMatch) {
+          var headText = headMatch[1].trim();
+          var isStandalone = headText.length <= 85 && !/[.?!]\s+\S/.test(headText) && !/\s[-•]\s+\*\*/.test(headText);
+          if (isStandalone) {
+            var h = make('h4', 'cmp-subhead');
+            appendInlineMarkdown(h, headText);
+            body.appendChild(h);
+          } else {
+            var hp = document.createElement('p');
+            appendInlineMarkdown(hp, headText);
+            body.appendChild(hp);
+          }
+          return;
+        }
+
+        var p = document.createElement('p');
+        appendInlineMarkdown(p, trimmed);
+        body.appendChild(p);
+      });
+    });
+  }
 
   function hasResponse(model, cond) {
     var segs = D.responses[key(model, state.text, cond)];
@@ -163,6 +296,10 @@
       node.appendChild(make('p', 'cmp-unscored', 'Not scored under the rubric'));
       return;
     }
+    if (blind) {
+      node.appendChild(make('p', 'cmp-unscored', 'Rater scores hidden'));
+      return;
+    }
     var wrap = make('p', 'cmp-total');
     wrap.appendChild(make('b', null, fmt(meanTotal(sc))));
     wrap.appendChild(document.createTextNode(' / ' + maxTotal() + ' average'));
@@ -210,7 +347,33 @@
 
   function renderRows(aSc, bSc) {
     var rows = el('rows');
+    var legend = el('cmpLegend');
+    var board = el('cmpBoard');
     rows.replaceChildren();
+    if (board) board.classList.toggle('cmp-board-blind', blind);
+
+    if (blind) {
+      if (legend) legend.hidden = true;
+      var note = make('p', 'cmp-blind-note');
+      var dims = D.rubric.dimensions.map(function (d) { return d.label; });
+      note.appendChild(document.createTextNode('Rater scores are hidden. Evaluate each response on '));
+      dims.forEach(function (label, idx) {
+        if (idx > 0) {
+          note.appendChild(document.createTextNode(
+            idx === dims.length - 1 ? (dims.length === 2 ? ' and ' : ', and ') : ', '
+          ));
+        }
+        note.appendChild(make('strong', null, label));
+      });
+      note.appendChild(document.createTextNode(
+        ' (0–' + D.rubric.scaleMax + ' each, out of ' + maxTotal() +
+        ' total). Untick Hide rater scores above to reveal the raters’ numbers.'
+      ));
+      rows.appendChild(note);
+      return;
+    }
+
+    if (legend) legend.hidden = false;
     D.rubric.dimensions.forEach(function (d) {
       var r = make('div', 'cmp-row');
       r.appendChild(cell('a', aSc, d));
@@ -239,9 +402,7 @@
       return;
     }
 
-    segs.forEach(function (s) {
-      body.appendChild(make('p', s.type === 'prompt' ? 'cmp-prompt' : null, s.text));
-    });
+    renderResponseSegments(body, segs);
 
     // Optional rating. Scores above are already visible either way.
     if (!D.scores[k] || dismissed[side]) {
@@ -262,9 +423,13 @@
     var p = make('p', 'cmp-rate-done');
     p.appendChild(document.createTextNode('You gave '));
     p.appendChild(make('b', null, given[side] + '/' + max));
-    p.appendChild(document.createTextNode('; the raters averaged '));
-    p.appendChild(make('b', null, fmt(meanTotal(D.scores[k])) + '/' + max));
-    p.appendChild(document.createTextNode('. Thank you.'));
+    if (blind) {
+      p.appendChild(document.createTextNode('. Recorded. Thank you.'));
+    } else {
+      p.appendChild(document.createTextNode('; the raters averaged '));
+      p.appendChild(make('b', null, fmt(meanTotal(D.scores[k])) + '/' + max));
+      p.appendChild(document.createTextNode('. Thank you.'));
+    }
     rate.appendChild(p);
   }
 
@@ -276,7 +441,7 @@
     var max = maxTotal();
 
     rate.appendChild(make('p', 'cmp-rate-q',
-      'Optional: how would you score this response yourself, against ' + dims.join(', ') +
+      'Optional: how would you score this response yourself, against ' + joinList(dims) +
       '? Out of ' + max + '.'));
 
     var scale = make('div', 'cmp-rate-scale');
@@ -401,6 +566,16 @@
       return hasResponse(m, state.aCond) && hasResponse(m, state.bCond);
     });
     state.aModel = state.bModel = both[0] || MODELS[0];
+    blind = readBlindPref();
+    var toggle = el('blindToggle');
+    if (toggle) {
+      toggle.checked = blind;
+      toggle.addEventListener('change', function () {
+        blind = toggle.checked;
+        writeBlindPref(blind);
+        render();
+      });
+    }
     buildControls();
     renderRubric();
     render();

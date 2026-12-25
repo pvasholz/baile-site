@@ -20,7 +20,7 @@
   <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/colors_and_type.css?v=3">
   <link rel="stylesheet" href="css/website.css?v=5">
-  <link rel="stylesheet" href="css/comparison.css?v=3">
+  <link rel="stylesheet" href="css/comparison.css?v=4">
 </head>
 <body>
   <a class="br-skip" href="#main">Skip to content</a>
@@ -101,7 +101,15 @@
           </div>
         </div>
 
-        <div class="cmp-board">
+        <div class="cmp-blind-bar">
+          <label class="cmp-blind-toggle">
+            <input type="checkbox" id="blindToggle">
+            <span>Hide rater scores</span>
+          </label>
+          <span class="cmp-blind-hint">Read and score responses without seeing the raters' numbers first.</span>
+        </div>
+
+        <div class="cmp-board" id="cmpBoard">
           <div class="cmp-heads">
             <div class="cmp-head" id="headA"></div>
             <div class="cmp-head cmp-head-mid"><span class="cmp-axis">Dimension</span></div>
@@ -109,7 +117,7 @@
           </div>
           <div class="cmp-rows" id="rows"></div>
         </div>
-        <p class="cmp-legend"><span class="cmp-legend-bar" aria-hidden="true"></span> average of the
+        <p class="cmp-legend" id="cmpLegend"><span class="cmp-legend-bar" aria-hidden="true"></span> average of the
           raters <span class="cmp-legend-tick" aria-hidden="true"></span> one rater's score</p>
 
         <div class="cmp-responses">
@@ -155,7 +163,11 @@
             <summary>What your rating collects</summary>
             <div class="cmp-details-body">
               <p>Scoring a response yourself is entirely optional, and the rubric scores are
-                shown whether or not you do. Nothing here is gated behind a rating.</p>
+                shown by default whether or not you do. Nothing here is gated behind a rating.
+                If you would rather score before seeing the raters' numbers, tick <em>Hide rater
+                scores</em> above (or open the page with <code>?blind=1</code>): scores stay
+                hidden until you untick the box or close the tab, and submitting a rating will
+                not reveal the raters' average.</p>
               <p>If you do give a score, we store the number you chose, which response it
                 referred to, and a random session identifier generated in your browser. No
                 account, no IP address, no free-text field, nothing that identifies you. The
@@ -232,6 +244,6 @@
   </footer>
   </div>
   <script src="css/website.js" defer></script>
-  <script src="css/comparison.js?v=2" defer></script>
+  <script src="css/comparison.js?v=3" defer></script>
 </body>
 </html>
